@@ -99,7 +99,21 @@ class ModelPredictor:
         Returns:
             pd.DataFrame: DataFrame with predictions
         """
-        predictions = self.predict(X, model_name)
+        # Ensure model is loaded
+        if model_name not in self.loaded_models:
+            self.load_model(model_name)
+        
+        # Get the model (not the scaler!)
+        model = self.loaded_models[model_name]
+        
+        # Scale the input if scaler is available
+        if self.scaler is not None:
+            X_scaled = self.scaler.transform(X)
+        else:
+            X_scaled = X
+        
+        # Make predictions using the model (not the scaler!)
+        predictions = model.predict(X_scaled)
         
         # Create DataFrame with predictions
         if isinstance(X, pd.DataFrame):
