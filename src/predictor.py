@@ -136,8 +136,11 @@ class ModelPredictor:
         """
         available_models = []
         
+        # Files to exclude (not models)
+        exclude_files = {'scaler.pkl', 'model_comparison.csv'}
+        
         for file in os.listdir(self.models_dir):
-            if file.endswith('.pkl') or file.endswith('.h5'):
+            if file.endswith('.pkl') and file not in exclude_files:
                 model_name = file.split('.')[0].title()
                 available_models.append(model_name)
         
