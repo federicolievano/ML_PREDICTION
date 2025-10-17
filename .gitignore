@@ -38,15 +38,23 @@ Thumbs.db
 # Jupyter Notebook
 .ipynb_checkpoints
 
-# Model files (optional - you might want to include them)
-# models/*.pkl
-# models/*.h5
-
-# Data files (optional - you might want to include them)
-# *.csv
-
 # Logs
 *.log
 
 # Streamlit
 .streamlit/
+
+# System files
+AppData/
+*.bin
+*.cache
+
+# Cursor extensions
+.cursor/
+
+# AMD cache
+AMD/
+
+# Windows system files
+*.tmp
+*.temp
